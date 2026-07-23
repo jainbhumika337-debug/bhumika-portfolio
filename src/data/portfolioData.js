@@ -14,7 +14,7 @@ export const personalInfo = {
   linkedin:
     "https://www.linkedin.com/in/bhumika-jain-9311b6371",
 
-  resume: "/resume.pdf",
+  resume: "/Bhumika_Resume.pdf",
 };
 
 export const skills = [
