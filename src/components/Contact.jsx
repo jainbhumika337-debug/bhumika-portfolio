@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import {
   FaEnvelope,
@@ -10,6 +12,27 @@ import {
 import { personalInfo } from "../data/portfolioData";
 
 function Contact() {
+  const form = useRef();
+
+const sendEmail = (e) => {
+  e.preventDefault();
+
+  emailjs
+    .sendForm(
+      "service_c75b5g8",
+      "template_mo8rc1d",
+      form.current,
+      "u3yQr8UyxYkcKVnly"
+    )
+    .then(() => {
+      alert("Message sent successfully!");
+      form.current.reset();
+    })
+    .catch((error) => {
+      console.log(error);
+      alert("Failed to send message.");
+    });
+};
   return (
     <section
       id="contact"
@@ -94,40 +117,56 @@ function Contact() {
 
           {/* Right Side */}
           <motion.form
-            initial={{ opacity: 0, x: 80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="bg-white/5 backdrop-blur-md border border-slate-700 rounded-3xl p-8 shadow-xl space-y-6"
-          >
+  ref={form}
+  onSubmit={sendEmail}
+  initial={{ opacity: 0, x: 80 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  transition={{ duration: 0.8 }}
+  viewport={{ once: true }}
+  className="bg-white/5 backdrop-blur-md border border-slate-700 rounded-3xl p-8 shadow-xl space-y-6"
+>
 
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none focus:border border-cyan-400"
-            />
+  <input
+    type="text"
+    name="name"
+    placeholder="Your Name"
+    required
+    className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none focus:border border-cyan-400"
+  />
 
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none focus:border border-cyan-400"
-            />
+  <input
+    type="email"
+    name="email"
+    placeholder="Your Email"
+    required
+    className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none focus:border border-cyan-400"
+  />
 
-            <textarea
-              rows="6"
-              placeholder="Your Message"
-              className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none resize-none focus:border border-cyan-400"
-            />
+  <input
+    type="text"
+    name="subject"
+    placeholder="Subject"
+    required
+    className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none focus:border border-cyan-400"
+  />
 
-            <button
-              type="submit"
-              className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 py-4 rounded-xl font-semibold flex items-center justify-center gap-3 hover:scale-105 transition duration-300"
-            >
-              <FaPaperPlane />
-              Send Message
-            </button>
+  <textarea
+    rows="6"
+    name="message"
+    placeholder="Your Message"
+    required
+    className="w-full bg-slate-800 rounded-xl px-5 py-4 outline-none resize-none focus:border border-cyan-400"
+  ></textarea>
 
-          </motion.form>
+  <button
+    type="submit"
+    className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 py-4 rounded-xl font-semibold flex items-center justify-center gap-3 hover:scale-105 transition duration-300"
+  >
+    <FaPaperPlane />
+    Send Message
+  </button>
+
+</motion.form>
 
         </div>
 
